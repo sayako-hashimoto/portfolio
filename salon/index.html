@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>le chéri｜プライベートエステサロン</title>
+<meta name="description" content="40代前後の女性のための、完全予約制プライベートエステサロン le chéri。フェイシャルとアロマボディで、肌と心に静かな時間を。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#3d2b1f; --ink2:#6d5744; --muted:#96806c;
+  --bg:#faf6ef; --paper:#fffdf8; --sand:#efe3d3; --sand2:#e6d5bd;
+  --brown:#7c5a3e; --deep:#43301f; --gold:#b08d57; --line:#ddcbb2;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  --latin:"Cormorant Garamond",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.9;font-size:15.5px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{text-align:left;line-height:1.15;min-height:44px}
+.logo .name{font-family:var(--latin);font-size:30px;font-weight:600;letter-spacing:.06em;color:var(--deep)}
+.logo .sub{display:block;font-size:10px;letter-spacing:.42em;color:var(--muted);margin-top:2px}
+nav{display:flex;gap:6px;align-items:center}
+nav button{padding:10px 16px;font-size:14px;letter-spacing:.14em;color:var(--ink2);border-radius:999px;min-height:44px;position:relative}
+nav button[aria-current="page"]{color:var(--deep);font-weight:700}
+nav button[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:22px;height:2px;background:var(--gold);border-radius:2px}
+.reserve-btn{background:var(--deep);color:#f7efe2!important;padding:11px 22px!important;border-radius:999px;font-weight:700}
+.reserve-btn::after{display:none}
+
+.page{display:none}
+.page.active{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page.active{animation:none}html{scroll-behavior:auto}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+.hero{position:relative;overflow:hidden}
+.hero img{width:100%;height:min(78vh,680px);object-fit:cover;object-position:center 38%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,29,18,.62) 0%,rgba(43,29,18,.28) 46%,rgba(43,29,18,0) 72%)}
+.hero-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center}
+.hero-copy .inner{max-width:1120px;margin:0 auto;padding:0 24px;width:100%}
+.hero .en{font-family:var(--latin);font-style:italic;font-size:20px;letter-spacing:.14em;color:#e9d9bf}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5.2vw,52px);line-height:1.55;color:#fffaf0;margin:14px 0 18px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero p{color:#f3e8d5;max-width:480px;font-size:15px}
+.hero-cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:999px;font-weight:700;letter-spacing:.1em;font-size:14.5px;min-height:52px;transition:background .2s}
+.btn-solid{background:#f7efe2;color:var(--deep)}
+.btn-solid:hover{background:#fff}
+.btn-ghost{border:1px solid rgba(247,239,226,.75);color:#fffaf0}
+.btn-ghost:hover{background:rgba(247,239,226,.14)}
+.btn-dark{background:var(--deep);color:#f7efe2}
+.btn-dark:hover{background:#553d28}
+.btn-line{border:1px solid var(--brown);color:var(--brown)}
+.btn-line:hover{background:var(--sand)}
+
+section{padding:88px 0}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-head .en{font-family:var(--latin);font-style:italic;font-size:19px;letter-spacing:.28em;color:var(--gold)}
+.sec-head h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);font-weight:600;letter-spacing:.12em;margin-top:8px}
+.sec-head .rule{width:44px;height:1px;background:var(--gold);margin:20px auto 0;position:relative}
+.sec-head .rule::after{content:"";position:absolute;left:50%;top:-2.5px;width:6px;height:6px;transform:translateX(-50%) rotate(45deg);background:var(--gold)}
+
+.concept{background:var(--paper)}
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.concept-grid img{border-radius:200px 200px 18px 18px;height:560px;width:100%;object-fit:cover}
+.concept .en{font-family:var(--latin);font-style:italic;letter-spacing:.28em;color:var(--gold)}
+.concept h3{font-family:var(--serif);font-size:26px;line-height:1.7;font-weight:600;margin:10px 0 22px}
+.concept p{color:var(--ink2);margin-bottom:18px}
+.points{margin-top:30px}
+.point{display:flex;gap:18px;padding:18px 2px;border-top:1px solid var(--line)}
+.point:last-child{border-bottom:1px solid var(--line)}
+.point .no{font-family:var(--latin);font-size:22px;color:var(--gold);line-height:1.4}
+.point b{display:block;font-family:var(--serif);letter-spacing:.06em}
+.point span{color:var(--ink2);font-size:14px}
+
+.menu-preview{background:linear-gradient(180deg,var(--bg),#f5ecdd)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{height:210px;width:100%;object-fit:cover}
+.card .body{padding:26px 26px 30px;display:flex;flex-direction:column;flex:1}
+.card .tag{align-self:flex-start;font-size:11px;letter-spacing:.24em;color:var(--brown);border:1px solid var(--sand2);background:var(--sand);padding:3px 12px;border-radius:999px;margin-bottom:14px}
+.card h3{font-family:var(--serif);font-size:19px;letter-spacing:.05em;line-height:1.6}
+.card p{color:var(--ink2);font-size:14px;margin:10px 0 20px;flex:1}
+.price{display:flex;align-items:baseline;gap:10px;border-top:1px dashed var(--line);padding-top:16px}
+.price .time{font-size:13px;color:var(--muted)}
+.price .yen{margin-left:auto;font-family:var(--latin);font-size:26px;font-weight:600;color:var(--deep)}
+.price .yen small{font-size:13px;font-family:var(--sans);color:var(--muted)}
+.center-cta{text-align:center;margin-top:48px}
+
+.voice{background:var(--deep);color:#efe3d0}
+.voice .sec-head h2{color:#fbf4e6}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.voice-card{border:1px solid rgba(221,203,178,.35);border-radius:18px;padding:30px 28px;background:rgba(255,250,240,.04)}
+.voice-card .stars{color:var(--gold);letter-spacing:.3em;font-size:13px}
+.voice-card p{margin:16px 0 20px;font-size:14.5px;color:#e8dbc6}
+.voice-card .who{font-size:12.5px;color:#c4ab8a;letter-spacing:.1em;margin:0}
+
+.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step{text-align:center;padding:8px 6px}
+.step .circle{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;border:1px solid var(--sand2);background:var(--paper);display:grid;place-items:center;font-family:var(--latin);font-size:24px;color:var(--brown)}
+.step b{font-family:var(--serif);letter-spacing:.08em;display:block;margin-bottom:8px}
+.step p{font-size:13.5px;color:var(--ink2)}
+
+.page-hero{background:linear-gradient(180deg,#f1e6d4,var(--bg));padding:76px 0 8px;text-align:center}
+.page-hero .en{font-family:var(--latin);font-style:italic;font-size:20px;letter-spacing:.3em;color:var(--gold)}
+.page-hero h1{font-family:var(--serif);font-size:clamp(28px,4vw,38px);font-weight:600;letter-spacing:.14em;margin-top:10px}
+.page-hero p{color:var(--ink2);max-width:620px;margin:20px auto 0}
+
+.menu-list{max-width:880px;margin:0 auto}
+.menu-item{display:grid;grid-template-columns:1fr auto;gap:12px 32px;padding:34px 6px;border-bottom:1px solid var(--line)}
+.menu-item:first-child{border-top:1px solid var(--line)}
+.menu-item h3{font-family:var(--serif);font-size:20px;letter-spacing:.05em;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.menu-item .badge{font-family:var(--sans);font-size:11px;letter-spacing:.2em;background:var(--brown);color:#fbf4e6;padding:3px 12px;border-radius:999px}
+.menu-item .badge.soft{background:var(--sand);color:var(--brown);border:1px solid var(--sand2)}
+.menu-item p{color:var(--ink2);font-size:14.5px;max-width:600px;margin-top:8px}
+.menu-item .meta{text-align:right;white-space:nowrap}
+.menu-item .meta .time{font-size:13px;color:var(--muted);letter-spacing:.1em;margin:0}
+.menu-item .meta .yen{font-family:var(--latin);font-size:30px;font-weight:600;color:var(--deep);line-height:1.3;margin:0}
+.menu-item .meta .yen small{font-size:13px;font-family:var(--sans);color:var(--muted)}
+.note-box{max-width:880px;margin:44px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px 34px}
+.note-box h3{font-family:var(--serif);letter-spacing:.1em;margin-bottom:12px}
+.note-box li{color:var(--ink2);font-size:14px;margin-left:1.2em}
+.option-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:880px;margin:0 auto}
+.option{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center}
+.option b{font-family:var(--serif);display:block;letter-spacing:.06em;margin-bottom:6px}
+.option p{font-size:13.5px;color:var(--ink2)}
+.option .yen{font-family:var(--latin);font-size:24px;font-weight:600;color:var(--deep);margin-top:14px}
+.option .yen small{font-size:12px;font-family:var(--sans);color:var(--muted)}
+
+.access-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:52px;align-items:start}
+.map-panel{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#f0e7d7}
+.map-panel svg{display:block;width:100%;height:auto}
+.map-caption{padding:16px 22px;font-size:13px;color:var(--ink2);background:var(--paper);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.map-caption a{color:var(--brown);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:36px;display:inline-flex;align-items:center}
+.info-table{width:100%;border-collapse:collapse}
+.info-table th,.info-table td{text-align:left;padding:17px 4px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+.info-table th{width:118px;font-family:var(--serif);letter-spacing:.12em;color:var(--brown);font-weight:600;white-space:nowrap}
+.info-table td{color:var(--ink2)}
+.info-table td b{color:var(--ink)}
+.access-note{margin-top:26px;background:var(--sand);border-radius:16px;padding:24px 26px;font-size:14px;color:var(--ink2)}
+.access-note b{color:var(--deep);font-family:var(--serif);letter-spacing:.06em}
+
+.cta-band{background:linear-gradient(rgba(52,37,24,.72),rgba(52,37,24,.72)),url(assets/image-1.jpg) center/cover;color:#fbf4e6;text-align:center;padding:92px 24px}
+.cta-band .en{font-family:var(--latin);font-style:italic;font-size:20px;letter-spacing:.3em;color:#e3cda6}
+.cta-band h2{font-family:var(--serif);font-size:clamp(24px,3.6vw,34px);font-weight:600;letter-spacing:.1em;line-height:1.7;margin:14px 0 16px}
+.cta-band p{color:#ecdfca;max-width:560px;margin:0 auto 34px}
+footer{background:#2e2015;color:#cbb693;padding:56px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.foot .name{font-family:var(--latin);font-size:30px;color:#f3e8d5}
+.foot p{font-size:13px;margin-top:8px}
+.foot nav button{color:#cbb693;padding:8px 10px;min-height:40px}
+.copy{max-width:1120px;margin:38px auto 0;padding:22px 24px 0;border-top:1px solid rgba(203,182,147,.25);font-size:12px;color:#9a8468;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:860px){
+  section{padding:62px 0}
+  .hwrap{padding:12px 16px 10px;flex-direction:column;gap:8px}
+  .logo{text-align:center}
+  .logo .name{font-size:26px}
+  .logo .sub{letter-spacing:.34em;white-space:nowrap}
+  header nav{width:100%;justify-content:center;gap:2px}
+  nav button{padding:10px 12px;font-size:13.5px;letter-spacing:.08em;white-space:nowrap}
+  .reserve-btn{padding:10px 18px!important}
+  .hero img{height:66vh}
+  .hero::after{background:linear-gradient(180deg,rgba(43,29,18,.15),rgba(43,29,18,.7) 80%)}
+  .hero-copy{justify-content:flex-end;padding-bottom:44px}
+  .concept-grid,.access-grid{grid-template-columns:1fr;gap:40px}
+  .concept-grid img{height:380px}
+  .cards,.voices,.option-grid{grid-template-columns:1fr}
+  .flow-grid{grid-template-columns:1fr 1fr;gap:34px 18px}
+  .menu-item{grid-template-columns:1fr}
+  .menu-item .meta{text-align:left;display:flex;align-items:baseline;gap:16px}
+  .info-table th{width:96px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <button class="logo" data-go="home" aria-label="トップページへ">
+      <span class="name">le chéri</span>
+      <span class="sub">PRIVATE ESTHETIC SALON</span>
+    </button>
+    <nav aria-label="メインメニュー">
+      <button data-go="home">トップ</button>
+      <button data-go="menu">メニュー</button>
+      <button data-go="access">アクセス</button>
+      <button class="reserve-btn" data-go="access">ご予約</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="page" id="page-home">
+  <div class="hero">
+    <img src="assets/image-2.webp" alt="フェイシャルケアを受けて目を閉じ、くつろぐ女性">
+    <div class="hero-copy"><div class="inner">
+      <p class="en">— for your quiet beauty</p>
+      <h1>がんばる毎日に、<br>静かなご褒美を。</h1>
+      <p>完全予約制・1日3名さま限定のプライベートエステサロン。40代前後の女性の肌と心に寄り添う、オールハンドの丁寧なケアをお届けします。</p>
+      <div class="hero-cta">
+        <button class="btn btn-solid" data-go="menu">メニューを見る</button>
+        <button class="btn btn-ghost" data-go="access">ご予約・アクセス</button>
+      </div>
+    </div></div>
+  </div>
+
+  <section class="concept">
+    <div class="wrap concept-grid">
+      <img src="assets/image-3.jpg" alt="キャンドルとストーン、アロマオイルが並ぶサロンの一角">
+      <div>
+        <p class="en">Concept</p>
+        <h3>誰にも急かされない、<br>あなただけの時間。</h3>
+        <p>仕事に、家事に、家族のこと。気づけば自分のことは後回しになっていませんか。le chéri（ル・シェリ）は、そんな大人の女性のために生まれた、小さなプライベートサロンです。</p>
+        <p>他のお客さまと顔を合わせることはありません。木の温もりとアロマの香りに包まれた空間で、肌の悩みも、日々の疲れも、ゆっくりほどいていきましょう。</p>
+        <div class="points">
+          <div class="point"><span class="no">01</span><div><b>完全プライベート</b><span>1日3名さま限定。施術からお帰りまで、あなただけの貸切空間です。</span></div></div>
+          <div class="point"><span class="no">02</span><div><b>オールハンドの技術</b><span>機械に頼らず、手の温もりで巡りを整える丁寧な施術を行います。</span></div></div>
+          <div class="point"><span class="no">03</span><div><b>無理な勧誘はいたしません</b><span>コース契約や高額な化粧品の押し売りは一切ありません。都度払いで通えます。</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-preview">
+    <div class="wrap">
+      <div class="sec-head"><p class="en">Menu</p><h2>おすすめメニュー</h2><div class="rule"></div></div>
+      <div class="cards">
+        <article class="card">
+          <img src="assets/image-4.jpg" alt="フェイシャルマッサージを受ける女性">
+          <div class="body">
+            <span class="tag">人気 No.1</span>
+            <h3>うるおいリフトフェイシャル</h3>
+            <p>乾燥・くすみ・ハリ不足が気になる方へ。深部までうるおいを届け、ふっくら明るい素肌へ導きます。</p>
+            <div class="price"><span class="time">75分</span><span class="yen">¥11,000<small>（税込）</small></span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/image-5.jpg" alt="顔から首・肩にかけて丁寧にケアする様子">
+          <div class="body">
+            <span class="tag">疲れをリセット</span>
+            <h3>アロマボディトリートメント</h3>
+            <p>お好みの精油を選んで、背中から脚まで全身をゆったりほぐします。冷えやむくみ、眠りの浅さにも。</p>
+            <div class="price"><span class="time">90分</span><span class="yen">¥13,200<small>（税込）</small></span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/image-6.jpg" alt="温めたストーンとキャンドル、アロマオイル">
+          <div class="body">
+            <span class="tag">初めての方へ</span>
+            <h3>初回お試しコース</h3>
+            <p>カウンセリング付きで、フェイシャルとデコルテケアを体験いただけます。まずはお気軽にどうぞ。</p>
+            <div class="price"><span class="time">60分</span><span class="yen">¥6,600<small>（税込）</small></span></div>
+          </div>
+        </article>
+      </div>
+      <div class="center-cta"><button class="btn btn-dark" data-go="menu">すべてのメニューを見る</button></div>
+    </div>
+  </section>
+
+  <section class="voice">
+    <div class="wrap">
+      <div class="sec-head"><p class="en">Voice</p><h2>お客さまの声</h2><div class="rule"></div></div>
+      <div class="voices">
+        <div class="voice-card"><p class="stars">★★★★★</p><p>「施術中、ずっと眠ってしまいました。終わったあとの肌のもちもち感と、気持ちの軽さに驚いています。月1回の楽しみになりました。」</p><p class="who">42歳・会社員／フェイシャル</p></div>
+        <div class="voice-card"><p class="stars">★★★★★</p><p>「大きなサロンの勧誘が苦手で足が遠のいていましたが、ここは本当に安心。悩みを聞いて、その日に合ったケアを提案してくれます。」</p><p class="who">47歳・主婦／アロマボディ</p></div>
+        <div class="voice-card"><p class="stars">★★★★★</p><p>「鏡を見るのが少し楽しみになりました。化粧ノリが良くなって、友人に『何かした？』と聞かれたのがうれしかったです。」</p><p class="who">39歳・パート勤務／初回お試し</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><p class="en">Flow</p><h2>ご来店の流れ</h2><div class="rule"></div></div>
+      <div class="flow-grid">
+        <div class="step"><div class="circle">1</div><b>ご予約</b><p>お電話またはLINEから、ご希望の日時をお知らせください。</p></div>
+        <div class="step"><div class="circle">2</div><b>カウンセリング</b><p>お肌や体調のお悩みを伺い、その日に合った施術をご提案します。</p></div>
+        <div class="step"><div class="circle">3</div><b>施術</b><p>温かいベッドでゆったりと。お着替えやタオルはすべてご用意しています。</p></div>
+        <div class="step"><div class="circle">4</div><b>アフターティー</b><p>ハーブティーをどうぞ。ホームケアのアドバイスもお伝えします。</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-menu">
+  <div class="page-hero"><div class="wrap">
+    <p class="en">Menu</p><h1>メニュー・料金</h1>
+    <p>すべてのメニューにカウンセリングとアフターティーが含まれます。料金は都度払いです。コース契約の勧誘はいたしませんので、ご自身のペースで通っていただけます。</p>
+  </div></div>
+
+  <section style="padding-top:56px">
+    <div class="wrap">
+      <div class="sec-head"><p class="en">Facial</p><h2>フェイシャル</h2><div class="rule"></div></div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div><h3>初回お試しコース <span class="badge">初めての方限定</span></h3>
+          <p>クレンジングから保湿パック、デコルテマッサージまで。le chériのケアをまずは体験してみたい方に。お肌の状態を見ながら、無理のないご提案をいたします。</p></div>
+          <div class="meta"><p class="time">60分</p><p class="yen">¥6,600<small>（税込）</small></p></div>
+        </div>
+        <div class="menu-item">
+          <div><h3>うるおいリフトフェイシャル <span class="badge soft">人気 No.1</span></h3>
+          <p>年齢とともに気になる乾燥・くすみ・ハリ不足に。オールハンドのリフトマッサージと高保湿パックで、ふっくらと明るい素肌へ。化粧ノリの変化を実感いただけます。</p></div>
+          <div class="meta"><p class="time">75分</p><p class="yen">¥11,000<small>（税込）</small></p></div>
+        </div>
+        <div class="menu-item">
+          <div><h3>毛穴・角質ケアフェイシャル</h3>
+          <p>ざらつきや毛穴の開きが気になる方へ。やさしいピーリングで古い角質を整え、つるんとした手触りに。敏感肌の方もご相談ください。</p></div>
+          <div class="meta"><p class="time">70分</p><p class="yen">¥9,900<small>（税込）</small></p></div>
+        </div>
+        <div class="menu-item">
+          <div><h3>小顔・リンパフェイシャル</h3>
+          <p>顔のむくみや重だるさ、肩こりがつらい方に。首・肩・デコルテからリンパの巡りを整え、すっきりとしたフェイスラインを目指します。</p></div>
+          <div class="meta"><p class="time">80分</p><p class="yen">¥12,100<small>（税込）</small></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head"><p class="en">Body</p><h2>ボディ</h2><div class="rule"></div></div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div><h3>アロマボディトリートメント</h3>
+          <p>その日の気分や体調に合わせて精油をブレンド。背中・脚・腕・お腹まで全身をゆったりほぐします。冷え、むくみ、眠りの浅さが気になる方におすすめです。</p></div>
+          <div class="meta"><p class="time">90分</p><p class="yen">¥13,200<small>（税込）</small></p></div>
+        </div>
+        <div class="menu-item">
+          <div><h3>アロマボディ（ショート）</h3>
+          <p>背中と脚を中心に、短時間でしっかりリセット。お仕事帰りや、家事の合間のリフレッシュにどうぞ。</p></div>
+          <div class="meta"><p class="time">60分</p><p class="yen">¥9,900<small>（税込）</small></p></div>
+        </div>
+        <div class="menu-item">
+          <div><h3>フェイシャル＋ボディ 贅沢コース <span class="badge soft">ご褒美に</span></h3>
+          <p>アロマボディとうるおいリフトフェイシャルを組み合わせた、le chériいちばんの贅沢コース。記念日や、自分へのご褒美の日に。</p></div>
+          <div class="meta"><p class="time">150分</p><p class="yen">¥22,000<small>（税込）</small></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head"><p class="en">Option</p><h2>オプション</h2><div class="rule"></div></div>
+      <div class="option-grid">
+        <div class="option"><b>ヘッドマッサージ</b><p>頭皮からほぐして、目の疲れや重だるさに。</p><p class="yen">¥2,200<small>（税込）／15分</small></p></div>
+        <div class="option"><b>ハンド・フットケア</b><p>乾燥しがちな手足を、温かいパックでしっとりと。</p><p class="yen">¥2,750<small>（税込）／20分</small></p></div>
+        <div class="option"><b>炭酸パック</b><p>フェイシャルに追加できる、明るさアップのパック。</p><p class="yen">¥3,300<small>（税込）</small></p></div>
+      </div>
+      <div class="note-box">
+        <h3>ご利用にあたって</h3>
+        <ul>
+          <li>表示時間は施術時間です。カウンセリングやお着替えを含め、30分ほど長くお時間をいただきます。</li>
+          <li>お支払いは現金・各種クレジットカード・QRコード決済がご利用いただけます。</li>
+          <li>妊娠中・通院中の方は、事前にご相談ください。体調に合わせて内容を調整いたします。</li>
+          <li>キャンセル・変更は前日までにご連絡をお願いいたします（キャンセル料はいただいておりません）。</li>
+        </ul>
+      </div>
+      <div class="center-cta"><button class="btn btn-dark" data-go="access">ご予約・アクセスはこちら</button></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-access">
+  <div class="page-hero"><div class="wrap">
+    <p class="en">Access &amp; Reserve</p><h1>アクセス・ご予約</h1>
+    <p>住宅街の中の小さなサロンです。完全予約制のため、ご来店前に必ずご予約をお願いいたします。</p>
+  </div></div>
+
+  <section style="padding-top:56px">
+    <div class="wrap access-grid">
+      <div>
+        <div class="map-panel">
+          <svg viewBox="0 0 640 440" role="img" aria-label="サロン周辺の案内図（イメージ）">
+            <rect width="640" height="440" fill="#f0e7d7"/>
+            <path d="M0 120 C160 100 320 150 640 110 L640 0 L0 0 Z" fill="#e7dbc4"/>
+            <path d="M0 340 C200 310 420 370 640 330 L640 440 L0 440 Z" fill="#e9dfca"/>
+            <g stroke="#fffdf8" stroke-width="26" stroke-linecap="round" fill="none">
+              <path d="M-10 210 H650"/><path d="M180 -10 V450"/><path d="M430 -10 C420 150 450 300 440 450"/>
+              <path d="M-10 90 C200 120 420 70 650 100"/><path d="M-10 330 C220 300 430 350 650 320"/>
+            </g>
+            <g stroke="#d9c6a4" stroke-width="2" stroke-dasharray="10 8" fill="none">
+              <path d="M-10 210 H650"/><path d="M430 -10 C420 150 450 300 440 450"/>
+            </g>
+            <g fill="#e2d2b6">
+              <rect x="210" y="130" width="70" height="48" rx="6"/><rect x="300" y="240" width="84" height="54" rx="6"/>
+              <rect x="60" y="250" width="76" height="50" rx="6"/><rect x="480" y="140" width="88" height="56" rx="6"/>
+              <rect x="500" y="360" width="72" height="44" rx="6"/><rect x="70" y="30" width="64" height="40" rx="6"/>
+            </g>
+            <circle cx="118" cy="210" r="17" fill="#7c5a3e"/>
+            <text x="118" y="216" text-anchor="middle" font-size="15" fill="#fffaf0">駅</text>
+            <text x="118" y="252" text-anchor="middle" font-size="14" fill="#6d5744">○○駅</text>
+            <path d="M140 210 H325" stroke="#b08d57" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+            <text x="235" y="196" text-anchor="middle" font-size="13" fill="#7c5a3e">徒歩5分</text>
+            <g transform="translate(355 178)">
+              <path d="M0 34 C-20 12 -24 2 -24 -10 A24 24 0 1 1 24 -10 C24 2 20 12 0 34Z" fill="#43301f"/>
+              <circle cy="-11" r="9" fill="#f7efe2"/>
+            </g>
+            <text x="355" y="246" text-anchor="middle" font-size="16" font-weight="bold" fill="#43301f">le chéri</text>
+            <text x="524" y="205" text-anchor="middle" font-size="13" fill="#96806c">○○公園</text>
+            <text x="98" y="395" text-anchor="middle" font-size="13" fill="#96806c">駐車場（1台）</text>
+          </svg>
+          <div class="map-caption">
+            <span>○○駅 東口から徒歩5分／お車でお越しの方は駐車場をご案内します</span>
+            <a href="https://www.google.com/maps" target="_blank" rel="noopener">Googleマップで開く</a>
+          </div>
+        </div>
+        <div class="access-note">
+          <b>初めてお越しの方へ</b><br>
+          自宅サロンのため、詳しい住所はご予約確定時にお伝えしています。目印は茶色のドアと小さな看板です。迷われたらお気軽にお電話ください。
+        </div>
+      </div>
+
+      <div>
+        <table class="info-table">
+          <tr><th>店名</th><td><b>le chéri（ル・シェリ）</b><br>プライベートエステサロン</td></tr>
+          <tr><th>住所</th><td>〒000-0000<br>○○県○○市○○町0-0-0<br><small>※詳しい住所はご予約時にお伝えします</small></td></tr>
+          <tr><th>アクセス</th><td>○○線「○○駅」東口より徒歩5分<br>駐車場1台あり（要予約）</td></tr>
+          <tr><th>営業時間</th><td><b>10:00〜19:00</b>（最終受付 17:30）<br>完全予約制・1日3名さま限定</td></tr>
+          <tr><th>定休日</th><td>日曜日・祝日／不定休</td></tr>
+          <tr><th>ご予約</th><td>お電話：<b>000-0000-0000</b><br>公式LINE：<b>@lecheri</b><br><small>施術中は電話に出られないことがあります。LINEの方が確実です。</small></td></tr>
+          <tr><th>お支払い</th><td>現金／クレジットカード／QRコード決済</td></tr>
+        </table>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px">
+          <a class="btn btn-dark" href="tel:00000000000">電話で予約する</a>
+          <button class="btn btn-line" data-go="menu">メニューを確認する</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="cta-band">
+  <p class="en">Reservation</p>
+  <h2>まずは初回お試しコースから、<br>気軽にどうぞ。</h2>
+  <p>「エステは久しぶり」「何を選べばいいか分からない」そんな方も大歓迎です。カウンセリングで一緒に決めていきましょう。</p>
+  <button class="btn btn-solid" data-go="access">ご予約・アクセスを見る</button>
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <p class="name">le chéri</p>
+      <p>プライベートエステサロン<br>営業時間 10:00〜19:00（完全予約制）／定休日 日曜・祝日</p>
+    </div>
+    <nav aria-label="フッターメニュー">
+      <button data-go="home">トップ</button>
+      <button data-go="menu">メニュー・料金</button>
+      <button data-go="access">アクセス・ご予約</button>
+    </nav>
+  </div>
+  <div class="copy">
+    <span>© le chéri All Rights Reserved.</span>
+    <span>※掲載の料金・住所・写真は制作サンプルです。実際の内容に差し替え可能です。</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var pages={home:document.getElementById('page-home'),menu:document.getElementById('page-menu'),access:document.getElementById('page-access')};
+  var titles={home:'le chéri｜プライベートエステサロン',menu:'メニュー・料金｜le chéri',access:'アクセス・ご予約｜le chéri'};
+  function show(name,push){
+    if(!pages[name]) name='home';
+    Object.keys(pages).forEach(function(k){pages[k].classList.toggle('active',k===name);});
+    document.querySelectorAll('header nav button[data-go]').forEach(function(b){
+      if(b.dataset.go===name && !b.classList.contains('reserve-btn')) b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+    });
+    document.title=titles[name];
+    if(push!==false){ try{history.pushState({page:name},'', '#'+name);}catch(e){} }
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-go]').forEach(function(el){
+    el.addEventListener('click',function(){show(el.dataset.go);});
+  });
+  window.addEventListener('popstate',function(e){show((e.state&&e.state.page)||location.hash.replace('#','')||'home',false);});
+  show(location.hash.replace('#','')||'home',false);
+})();
+</script>
+</body>
+</html>
